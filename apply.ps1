@@ -1,16 +1,16 @@
 # ==============================================================
-#  Antigravity RTL & Proxy Patcher v1.4.1
+#  Antigravity Tweak (RTL & Proxy Patcher) v2.0.0
 #  https://github.com/MOhammaDpirouznia/antigravity-rtl
 # ==============================================================
 
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
-$Host.UI.RawUI.WindowTitle = "Antigravity RTL & Proxy Patcher v1.4.1"
+$Host.UI.RawUI.WindowTitle = "Antigravity Tweak (RTL & Proxy Patcher) v2.0.0"
 
 Clear-Host
 Write-Host ""
 Write-Host "==============================================================" -ForegroundColor Cyan
-Write-Host "         ANTIGRAVITY RTL & PROXY PATCHER v1.4.1               " -ForegroundColor Cyan
-Write-Host "   RTL Layout, Persian Typography & Smart Proxy Manager       " -ForegroundColor DarkCyan
+Write-Host "      ANTIGRAVITY TWEAK (RTL & PROXY PATCHER) v2.0.0          " -ForegroundColor Cyan
+Write-Host "  Smart BiDi RTL, Persian/Arabic UI, Fonts & Isolated Proxy   " -ForegroundColor DarkCyan
 Write-Host "==============================================================" -ForegroundColor Cyan
 Write-Host ""
 
@@ -356,19 +356,56 @@ if ($running) {
 }
 
 # --- Step 3: Backup Original ---
-if (-not (Test-Path $backupAsar)) {
+if (Test-Path $backupAsar) {
+    $isPatched = $false
+    try {
+        $content = [System.IO.File]::ReadAllText($targetAsar, [System.Text.Encoding]::ASCII)
+        if ($content -match 'initAntigravityRtlPatch') {
+            $isPatched = $true
+        }
+    } catch {}
+    if (-not $isPatched) {
+        Write-Host "[2/4] New official update detected. Updating factory backup..." -ForegroundColor Green
+        Copy-Item -Path $targetAsar -Destination $backupAsar -Force
+    } else {
+        Write-Host "[2/4] Factory backup already exists (app.asar.backup). Preserving original." -ForegroundColor Gray
+    }
+} else {
     Write-Host "[2/4] Creating secure factory backup (app.asar.backup)..." -ForegroundColor DarkCyan
     Copy-Item -Path $targetAsar -Destination $backupAsar -Force
     Write-Host "      Backup stored successfully." -ForegroundColor Green
-} else {
-    Write-Host "[2/4] Backup already exists (app.asar.backup). Preserving original." -ForegroundColor Gray
 }
 
 # --- Step 5: Apply Patched Package & Write Configurations ---
 Write-Host "[3/4] Installing RTL patch, embedding font & writing proxy config..." -ForegroundColor DarkCyan
 try {
-    # 5a. Copy patched app.asar
-    Copy-Item -Path $sourceAsar -Destination $targetAsar -Force
+    # 5a. Attempt smart in-place patching if Node.js & asar are available
+    $dynamicPatched = $false
+    try {
+        $nodeCheck = & node -v 2>$null
+        if ($nodeCheck) {
+            Write-Host "      Detected Node.js ($nodeCheck). Attempting smart in-place patch..." -ForegroundColor DarkCyan
+            $patchScript = Join-Path $PSScriptRoot "scripts\patch-asar.js"
+            if (Test-Path $patchScript) {
+                & node "$patchScript" "$targetAsar" "$PSScriptRoot"
+                if ($LASTEXITCODE -eq 0) {
+                    $dynamicPatched = $true
+                    Write-Host "      [SUCCESS] In-place patch applied successfully to your installed version!" -ForegroundColor Green
+                }
+            }
+        }
+    } catch {}
+
+    # Fallback to pre-packaged app.asar if dynamic patching was skipped or failed
+    if (-not $dynamicPatched) {
+        Write-Host "      Using pre-packaged verified Antigravity v2.41.3 package..." -ForegroundColor DarkCyan
+        Copy-Item -Path $sourceAsar -Destination $targetAsar -Force
+        $sourceUnpacked = Join-Path $PSScriptRoot "app.asar.unpacked"
+        if (Test-Path $sourceUnpacked) {
+            $targetUnpacked = Join-Path $targetDir "app.asar.unpacked"
+            Copy-Item -Path "$sourceUnpacked\*" -Destination $targetUnpacked -Recurse -Force
+        }
+    }
 
     # 5b. Write dynamic custom-rtl.css with embedded font
     [System.IO.File]::WriteAllText($customCss, $cssContent, [System.Text.Encoding]::UTF8)
@@ -400,7 +437,7 @@ Start-Process -FilePath "cmd.exe" -ArgumentList "/c start `"`" `"$appExe`"" -Win
 
 Write-Host ""
 Write-Host "==============================================================" -ForegroundColor Green
-Write-Host "   [SUCCESS] Antigravity RTL & Proxy Patch applied!           " -ForegroundColor Green
+Write-Host "   [SUCCESS] Antigravity Tweak v2.0.0 applied!                " -ForegroundColor Green
 Write-Host "==============================================================" -ForegroundColor Green
 Write-Host "  * Active Font       : " -NoNewline -ForegroundColor Gray
 Write-Host "$fontName (Embedded)" -ForegroundColor Cyan
@@ -408,10 +445,10 @@ Write-Host "  * IDE Layout        : " -NoNewline -ForegroundColor Gray
 Write-Host "$layoutName" -ForegroundColor Cyan
 Write-Host "  * Proxy Mode        : " -NoNewline -ForegroundColor Gray
 Write-Host "$proxyLabel" -ForegroundColor Cyan
-Write-Host "  * In-App Proxy Menu : " -NoNewline -ForegroundColor Gray
-Write-Host "Top-Bar Menu > Proxy 🌐 (Switch modes anytime!)" -ForegroundColor Yellow
+Write-Host "  * In-App Tweak Tab  : " -NoNewline -ForegroundColor Gray
+Write-Host "Settings > Tweak (Language, Fonts, Layout, Proxy)" -ForegroundColor Yellow
 Write-Host "  * Text Alignment    : " -NoNewline -ForegroundColor Gray
-Write-Host "Real-Time Auto RTL (unicode-bidi: plaintext)" -ForegroundColor White
+Write-Host "Smart Context-Aware BiDi (Mixed English/RTL Fix)" -ForegroundColor White
 Write-Host "  * Code Blocks       : " -NoNewline -ForegroundColor Gray
 Write-Host "Protected Left-to-Right (LTR)" -ForegroundColor White
 Write-Host "  * DevTools Shortcut : " -NoNewline -ForegroundColor Gray

@@ -2,9 +2,9 @@
 
 <img src="assets/banner.png" alt="Antigravity RTL Banner" width="100%">
 
-# Antigravity RTL & BiDi Support
+# Antigravity Tweak (RTL, Translation & Proxy)
 
-**Seamless automatic Right-to-Left (RTL) & Bidirectional text formatting for Google Antigravity**
+**Comprehensive Customization Suite for Google Antigravity v2.41.3+: Smart Context-Aware RTL/BiDi, Persian & Arabic UI Localization, Embedded Fonts, and Isolated Proxy Manager**
 
 [![GitHub Release](https://img.shields.io/github/v/release/MOhammaDpirouznia/antigravity-rtl?style=for-the-badge&logo=github&color=00D26A)](https://github.com/MOhammaDpirouznia/antigravity-rtl/releases)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](LICENSE)
@@ -27,7 +27,7 @@ By default, **Google Antigravity** renders all conversational output, prompts, a
 * List bullet points and numbered lists remain awkwardly anchored to the left.
 * Sentences mixing English keywords (like model names or code identifiers) become jumbled.
 
-**Antigravity RTL** solves this fundamentally by injecting a smart CSS & Preload patch directly into the application runtime, enabling Chromium's native `unicode-bidi: plaintext` engine for real-time, auto-detected RTL and LTR text formatting.
+**Antigravity Tweak** (formerly *Antigravity RTL*) solves this fundamentally by injecting a lightweight Smart Context-Aware BiDi & UI Customization engine directly into the application runtime—preserving English paragraphs and code blocks 100% LTR while ensuring Persian/Arabic/Urdu paragraphs (even those beginning with English technical terms or brand names) render cleanly Right-to-Left.
 
 ---
 
@@ -46,36 +46,32 @@ By default, **Google Antigravity** renders all conversational output, prompts, a
 
 ---
 
-## ✨ Features
+## ✨ Features (v2.0.0)
 
-* **⚡ 100% Real-Time & Automatic:** Directionality is computed on the fly as the model streams words. Paragraphs starting with RTL characters align to the right, while English paragraphs stay left.
-* **🌐 Smart Proxy Manager & In-App Top Bar & Login Menu (New in v1.4.1):**
-  * **Top-Bar & Login Screen Menu (`Proxy 🌐`):** Integrated directly into Antigravity's title bar (alongside `File`, `View`, `Window`), AND directly accessible on the **Login / Welcome Screen** (top-left) to resolve Google sign-in connection issues without re-running scripts.
-  * **Native Support for Hiddify (`12334`), v2rayN (`10808`), Clash (`7890`), v2ray Alt (`10809`):** Updated Hiddify port to modern `12334` (mixed HTTP/SOCKS inbound).
-  * **Mode 1 — Antigravity Only (Isolated):** Routes 100% of Antigravity's UI and AI Language Server (`language_server.exe`) through your proxy, while leaving the rest of Windows and normal browsing completely direct and untouched.
-  * **Mode 2 — Full Dev Mode (CLI & System):** Routes Antigravity AND all command-line developer tools (`git`, `python`, `pip`, `npm`, `curl`) through the proxy for seamless package installations.
-  * **Mode 3 — Direct Connection:** Disables proxy with a single click.
-  * **Smart Fast Auto-Detection:** Automatically scans listening local proxy ports (`10808` v2rayN/Xray, `12334` Hiddify, `7890` Clash, `10809`, `2334`, etc.) and auto-configures instantly.
+* **🧠 Smart Context-Aware BiDi Engine (New in v2.0.0):**
+  * Solves the classic Unicode First-Strong limitation! Paragraphs and numbered list items that **start with an English word, brand name, or identifier** (e.g., `1. Auto-Provisioner هوشمند نمایندگان...`) are automatically detected as RTL and aligned cleanly on the right without misplaced periods or flipped bullets.
+  * Genuine English sentences (including English sentences quoting an isolated Persian/Arabic word) remain 100% untouched LTR.
+  * Real-time streaming detection updates direction on the fly as the AI streams responses, plus live smart direction in chat and search inputs.
+* **✨ Built-In Settings Tweak Tab (`Tweak / توییک / تخصيص`) & Full UI Localization (New in v2.0.0):**
+  * Added a native **Tweak** tab inside Antigravity Settings to customize **Language (English / فارسی / العربية)**, **Layout**, **Fonts**, and **Proxy** live without re-running scripts.
+  * Translates Antigravity menus, buttons, and panels into **Persian (فارسی)** and **Arabic (العربية)** in real time.
+* **🚀 Optimized for Antigravity v2.41.3+ & Smart In-Place Auto-Patcher (New in v2.0.0):**
+  * Adapted for Antigravity's redesigned unified header bar and `Plugins` / `Automations` sidebar.
+  * **Zero Downgrades on Updates:** `apply-patch.bat` now dynamically extracts and patches your currently installed `app.asar` in-place via `scripts/patch-asar.js` (so updating Antigravity and re-patching never reverts to an older version!).
+* **🌐 Smart Proxy Manager & In-App Top Bar & Login Menu:**
+  * **Top-Bar & Login Screen Menu (`Proxy 🌐`):** Integrated into Antigravity's unified top toolbar and Login screen for switching modes/ports without restarting scripts.
+  * **Native Support for Hiddify (`12334`), v2rayN (`10808`), Clash (`7890`), v2ray Alt (`10809`):** Proper HTTP vs SOCKS5 protocol separation eliminates connection timeouts and slow responses.
+  * **Mode 1 — Antigravity Only (Isolated):** Routes Antigravity UI and `language_server.exe` through your proxy while leaving Windows direct.
+  * **Mode 2 — Full Dev Mode (CLI & System):** Routes Antigravity AND developer tools (`git`, `python`, `pip`, `npm`, `curl`) through your proxy.
+  * **Mode 3 — Direct Connection:** Cleanly clears runtime Electron session and environment proxy variables for instant direct access.
+  * **Smart Fast Auto-Detection:** Scans active local proxy ports (`10808`, `12334`, `7890`, `10809`, `2334`, etc.).
 * **📐 Interactive Layout Selection (Standard vs Mirrored RTL IDE):**
-  * **Option 1 (Standard):** Projects on Left, Console/Files on Right (standard layout with RTL text formatting).
-  * **Option 2 (Mirrored RTL):** Full RTL IDE layout with Projects sidebar moved to the Right, and Terminal/Console/Files moved to the Left.
-  * **✨ Zero Button/Tab Overlaps:** Resolved overlapping icons at the top-left between pane control buttons and auxiliary tabs (`Overview`, `Review`, `Terminal`).
-  * **🖱️ Natural Mouse Drag Direction:** In Mirrored RTL mode, divider resizing direction is automatically inverted to match mouse movement intuitively. Standard LTR mode remains 100% untouched.
-* **🎨 Embedded Offline Fonts & Custom Typography (v1.3.1):** Choose from 5 embedded webfonts, system defaults, or specify your own installed font without needing Windows font installs:
-  * **Option 0:** **Stock Antigravity Font** (Skip / Keep original font unchanged — RTL text alignment only)
-  * **Option 1:** **Vazirmatn** (Persian/Arabic Modern UI — Clean & Balanced) `[Default]`
-  * **Option 2:** **Lalezar** (Bold, Distinctive Retro Display Font — Highly Visible)
-  * **Option 3:** **Cairo** (#1 Modern Arabic & Persian UI Font — Google Fonts)
-  * **Option 4:** **Sahel** (Soft, Elegant & High Readability)
-  * **Option 5:** **Shabnam** (Crisp Geometric Reading Font)
-  * **Option 6:** **Windows System Default** (Segoe UI / Tahoma / Arial)
-  * **Option 7:** **Custom Font** (Specify any font installed on your system, e.g., IRANSans, Dana, B Nazanin)
-* **💻 Strict Code Block Isolation:** Inline code (`code`), multi-line code blocks (`pre`), Monaco editor, and terminal outputs are strictly preserved in Left-to-Right (`LTR`) with standard monospace typography.
-* **✍️ User Input Alignment:** As you type prompts in the input box, text direction automatically adjusts according to the language you are writing.
-* **🛡️ Auto-Updater Guard:** Disables silent background Google updates from overwriting your patched `app.asar` on Windows reboot.
-* **🚀 Decoupled Process Architecture:** Antigravity launches independently via Windows Shell Execute. Closing the installer terminal window will **never** close Antigravity.
-* **🛠️ DevTools Shortcut Enabled:** Adds `Ctrl + Shift + I` shortcut to easily inspect elements and toggle Developer Tools.
-* **🛡️ Zero Risk & Instant Rollback:** An automatic backup (`app.asar.backup`) is created before applying any changes. You can restore original factory settings with a single click.
+  * **Option 1 (Standard):** Projects on Left, Console/Files on Right (with Smart RTL text formatting).
+  * **Option 2 (Mirrored RTL):** Full RTL IDE layout with Projects sidebar moved to the Right, and Terminal/Console/Files moved to the Left (with protected Windows caption controls).
+  * **🖱️ Natural Mouse Drag Direction:** In Mirrored RTL mode, divider resizing direction is automatically inverted to match mouse movement intuitively.
+* **🎨 Embedded Offline Fonts & Dynamic Font Switcher:**
+  * Choose from 5 embedded offline Base64-loaded fonts (**Vazirmatn**, **Lalezar**, **Cairo**, **Sahel**, **Shabnam**), **Stock Font**, **Windows Default**, or **Custom Font** — switchable live inside Settings > Tweak.
+* **💻 Strict Code Block Isolation:** Inline code (`code`), multi-line code blocks (`pre`), Monaco editor, tables, and terminal outputs are strictly preserved in Left-to-Right (`LTR`) with monospace typography even after switching UI fonts.
 
 ---
 
@@ -144,7 +140,7 @@ No. All `<pre>`, `<code>`, Monaco editor, and terminal elements are explicitly i
 <details>
 <summary><b>Click to expand search keywords and indexed topics</b></summary>
 
-`google antigravity rtl` • `antigravity right to left` • `antigravity persian font` • `antigravity farsi` • `antigravity arabic fix` • `antigravity urdu support` • `antigravity hebrew` • `antigravity bidi patch` • `google antigravity text direction` • `antigravity electron asar patch` • `fix rtl in antigravity ide` • `antigravity ide persian support` • `antigravity chat right to left` • `antigravity markdown rtl` • `vazirmatn font antigravity` • `راست چین کردن آنتی گرویتی` • `حل مشکل چپ چین بودن در آنتی گرویتی` • `فارسی نویسی در گوگل آنتی گرویتی` • `پچ راست چین آنتی گرویتی` • `فونت فارسی در Antigravity` • `حل مشکل به هم ریختگی فونت فارسی در antigravity` • `محاذاة النص العربي في google antigravity` • `حل مشكلة اتجاه النص في antigravity` • `تعريب جوجل آنتی جرافيتي` • `اینٹی گریویٹی اردو سپورٹ`
+`google antigravity rtl` • `antigravity tweak` • `antigravity right to left` • `antigravity persian font` • `antigravity farsi` • `antigravity arabic fix` • `antigravity urdu support` • `antigravity hebrew` • `antigravity bidi patch` • `google antigravity text direction` • `antigravity electron asar patch` • `antigravity proxy manager` • `antigravity hiddify v2rayn` • `fix rtl in antigravity ide` • `antigravity ide persian support` • `antigravity chat right to left` • `antigravity markdown rtl` • `vazirmatn font antigravity` • `توییک آنتی گرویتی` • `فارسی ساز آنتی گرویتی` • `عربی ساز آنتی گرویتی` • `راست چین کردن آنتی گرویتی` • `حل مشکل چپ چین بودن در آنتی گرویتی` • `فارسی نویسی در گوگل آنتی گرویتی` • `پچ راست چین آنتی گرویتی` • `فونت فارسی در Antigravity` • `حل مشکل به هم ریختگی فونت فارسی در antigravity` • `پروکسی آنتی گرویتی` • `محاذاة النص العربي في google antigravity` • `حل مشكلة اتجاه النص في antigravity` • `تعريب جوجل آنتي جرافيتي` • `تخصيص antigravity` • `اینٹی گریویٹی اردو سپورٹ`
 
 </details>
 
